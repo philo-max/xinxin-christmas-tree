@@ -1,0 +1,166 @@
+/* ============================================
+   欣欣的圣诞树 - 样式文件
+   整合优化版
+   ============================================ */
+
+:root {
+    --gold: #ffd700;
+    --gold-light: #ffed4e;
+    --fg: #e6e6e6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #000;
+    color: var(--fg);
+    font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============ Canvas 层 ============ */
+.layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#rain { z-index: 0; }
+#scene { z-index: 1; }
+
+/* ============ 顶部祝福语 ============ */
+.greeting {
+    position: fixed;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+}
+
+.greeting-en {
+    font-family: "Playfair Display", "Times New Roman", serif;
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 25%, var(--gold) 50%, #ffaa00 75%, var(--gold) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite, float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+}
+
+.greeting-cn {
+    font-family: "Noto Serif SC", serif;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 500;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 30%, var(--gold) 60%, #ffaa00 90%, var(--gold) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3.5s ease-in-out infinite 0.3s, float 4.5s ease-in-out infinite 0.3s;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+}
+
+/* ============ 底部祝福语 ============ */
+.blessing {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+}
+
+.blessing-text {
+    font-family: "Noto Serif SC", serif;
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: 8px;
+    background: linear-gradient(45deg, #ff9ec4, #ffb6c1, #ffc0cb, var(--gold), #ffb6c1, #ff9ec4);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: subtitleGradient 5s ease infinite, float 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 150, 200, 0.5));
+}
+
+.blessing-text::before {
+    content: '✨';
+    margin-right: 12px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.blessing-text::after {
+    content: '✨';
+    margin-left: 12px;
+    animation: sparkle 2s ease-in-out infinite 1s;
+}
+
+/* ============ 装饰星星 ============ */
+.decoration {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 6px 0;
+    opacity: 0.85;
+}
+
+.star {
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--gold);
+    animation: starTwinkle 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+}
+
+.star:nth-child(1) { animation-delay: 0s; }
+.star:nth-child(2) { animation-delay: 0.25s; }
+.star:nth-child(3) { animation-delay: 0.5s; }
+
+/* ============ 动画 ============ */
+@keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes subtitleGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.3) rotate(180deg); }
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.6; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.25) rotate(180deg); }
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 600px) {
+    .greeting { top: 12px; }
+    .blessing { bottom: 20px; }
+    .blessing-text { letter-spacing: 4px; }
+}
